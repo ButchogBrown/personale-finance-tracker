@@ -74,7 +74,11 @@ export default function Index({category: initialCategory, transaction: initialTr
         if(flash.message) {
             toast.success(flash.message);
         }
-    }, [flash.message]);
+    }, [flash]);
+
+    useEffect(() => {
+        setTransaction(initialTransaction)
+    }, [initialTransaction]);
 
     const handleChange = async (value) => {
     setFilter( prev => ({
@@ -144,7 +148,7 @@ export default function Index({category: initialCategory, transaction: initialTr
                                 <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400' />
                             </div>
                             <div className='flex-[1] flex justify-center items-center gap-4'>
-                                <Select onValueChange={(value)=>handleFilterChange('category_id', value)} >
+                                <Select onValueChange={(value)=>handleFilterChange('category_id', value)} value={String(filter.category_id)} >
                                     <SelectTrigger>
                                         <SelectValue placeholder="All Categories" />
                                     </SelectTrigger>
@@ -183,7 +187,11 @@ export default function Index({category: initialCategory, transaction: initialTr
                         </li>
                     </ul>
 
-                    <TransactionTable transaction={initialTransaction} />
+                    <TransactionTable
+                        transaction={transaction}
+                        handleEdit={handleEdit}
+                        handleDelete={handleDelete}
+                    />
                 </div>
 
                 <div className='flex justify-center mt-2'>

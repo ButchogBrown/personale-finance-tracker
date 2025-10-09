@@ -21,36 +21,37 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-const monthlyData = [
-    { name: 'Jan', income: 4000, expenses: 2500 },
-    { name: 'Feb', income: 4200, expenses: 1000 },
-    { name: 'Mar', income: 3800, expenses: 2200 },
-    { name: 'Apr', income: 4500, expenses: 300 },
-    { name: 'May', income: 4000, expenses: 2500 },
-    { name: 'June', income: 4200, expenses: 500 },
-    { name: 'July', income: 3800, expenses: 2200 },
-    { name: 'August', income: 4500, expenses: 2700 },
-    { name: 'Septembe', income: 4000, expenses: 200 },
-    { name: 'October', income: 4200, expenses: 3000 },
-    { name: 'November', income: 3800, expenses: 2200 },
-    { name: 'December', income: 4500, expenses: 5000 }
-];
-const yearlyData = [
-    { name: '2000', income: 4000, expenses: 4000 },
-    { name: '2001', income: 4200, expenses: 30 },
-    { name: '2002', income: 3800, expenses: 200 },
-    { name: '2003', income: 4500, expenses: 300 },
-    { name: '2004', income: 4000, expenses: 300 },
-    { name: '2005', income: 4200, expenses: 500 },
-    { name: '2006', income: 3800, expenses: 2200 },
-    { name: '2007', income: 4500, expenses: 200 },
-    { name: '2008', income: 4000, expenses: 200 },
-    { name: '2009', income: 4200, expenses: 3000 },
-    { name: '2010', income: 3800, expenses: 2200 },
-    { name: '2010', income: 4500, expenses: 5000 }
-];
+// const monthlyData = [
+//     { name: 'Jan', income: 4000, expenses: 2500 },
+//     { name: 'Feb', income: 4200, expenses: 1000 },
+//     { name: 'Mar', income: 3800, expenses: 2200 },
+//     { name: 'Apr', income: 4500, expenses: 300 },
+//     { name: 'May', income: 4000, expenses: 2500 },
+//     { name: 'June', income: 4200, expenses: 500 },
+//     { name: 'July', income: 3800, expenses: 2200 },
+//     { name: 'August', income: 4500, expenses: 2700 },
+//     { name: 'Septembe', income: 4000, expenses: 200 },
+//     { name: 'October', income: 4200, expenses: 3000 },
+//     { name: 'November', income: 3800, expenses: 2200 },
+//     { name: 'December', income: 4500, expenses: 5000 }
+// ];
+// const yearlyData = [
+//     { name: '2000', income: 4000, expenses: 4000 },
+//     { name: '2001', income: 4200, expenses: 30 },
+//     { name: '2002', income: 3800, expenses: 200 },
+//     { name: '2003', income: 4500, expenses: 300 },
+//     { name: '2004', income: 4000, expenses: 300 },
+//     { name: '2005', income: 4200, expenses: 500 },
+//     { name: '2006', income: 3800, expenses: 2200 },
+//     { name: '2007', income: 4500, expenses: 200 },
+//     { name: '2008', income: 4000, expenses: 200 },
+//     { name: '2009', income: 4200, expenses: 3000 },
+//     { name: '2010', income: 3800, expenses: 2200 },
+//     { name: '2010', income: 4500, expenses: 5000 }
+// ];
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28"];
-export default function Index() {
+export default function Index({transaction, monthlyData, yearlyData, savingReport }) {
+    console.log(monthlyData);
     const [open, setOpen] = useState(false);
     const [view, setView] =useState('monthly');
     const data = view === 'monthly' ? monthlyData : yearlyData;
@@ -70,20 +71,20 @@ export default function Index() {
                 <section>
                     <ul className='flex justify-between gap-5'>
                         <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
-                            <h5 className='font-semibold text-gray-600'>Total Income (Year)</h5>
-                            <h2 className='text-2xl text-green-600 font-bold'>$43,000</h2>
+                            <h5 className='font-semibold text-gray-600'>Total Income ({transaction.year})</h5>
+                            <h2 className='text-2xl text-green-600 font-bold'>${transaction.totalIncome}</h2>
                         </li>
                         <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
-                            <h5 className='font-semibold text-gray-600'>Total Expenses (Year)</h5>
-                            <h2 className='text-2xl text-red-600 font-bold'>$43,000</h2>
+                            <h5 className='font-semibold text-gray-600'>Total Expenses ({transaction.year})</h5>
+                            <h2 className='text-2xl text-red-600 font-bold'>${transaction.totalExpenses}</h2>
                         </li>
                         <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
                             <h5 className='font-semibold text-gray-600'>Avg Monthly Income</h5>
-                            <h2 className='text-2xl text-blue-600 font-bold'>$43,000</h2>
+                            <h2 className='text-2xl text-blue-600 font-bold'>${transaction.avgIncome}</h2>
                         </li>
                         <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
                             <h5 className='font-semibold text-gray-600'>Avg Monthly Expenses</h5>
-                            <h2 className='text-2xl text-orange-600 font-bold'>$43,000</h2>
+                            <h2 className='text-2xl text-orange-600 font-bold'>${transaction.avgExpenses}</h2>
                         </li>
                     </ul>
                 </section>
@@ -130,15 +131,15 @@ export default function Index() {
                     <h5 className='mb-8'>Saving Analysis</h5>
                     <ul className='flex justify-between items-center ml-20 mr-20'>
                         <li className='flex flex-col justify-center text-center'>
-                            <p className='text-green-500 text-2xl font-bold'>$27,000</p>
+                            <p className='text-green-500 text-2xl font-bold'>${savingReport.totalSaving}</p>
                             <span className='text-gray-600 text-sm font-semibold'>Total Savings</span>
                         </li>
                         <li className='flex flex-col justify-center text-center'>
-                            <p className='text-blue-500 text-2xl font-bold'>64.3%</p>
+                            <p className='text-blue-500 text-2xl font-bold'>{savingReport.savingPercentage}%</p>
                             <span className='text-gray-600 text-sm font-semibold'>Savings Rate</span>
                         </li>
                         <li className='flex flex-col justify-center text-center'>
-                            <p className='text-violet-500 text-2xl font-bold'>$2,000</p>
+                            <p className='text-violet-500 text-2xl font-bold'>${savingReport.avgMonthlySaving}</p>
                             <span className='text-gray-600 text-sm font-semibold'>Avg Monthly Savings</span>
                         </li>
                     </ul>

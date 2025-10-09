@@ -22,7 +22,7 @@ class TransactionFactory extends Factory
             // 'category_id' => Category::inRandomOrder()->first()->id,
             'amount' => $this->faker->randomFloat(2,10, 500),
             'description' => $this->faker->text(),
-            'created_at' => $this->faker->dateTimeBetween('2023-01-01', '2025-12-31')
+            'created_at' => $this->faker->dateTimeBetween('2015-01-01', '2025-12-31')
         ];
     }
 }

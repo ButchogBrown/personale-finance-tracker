@@ -199,25 +199,6 @@ export default function Index() {
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <div className='flex-1'>
-                                <Label>Color</Label>
-                                <Select>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="Pick a color" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {colors.map((color) => (
-                                        <SelectItem key={color.value} value={color.value} >
-                                            <div className="flex items-center gap-2">
-                                                <div className={`w-4 h-4 rounded-full ${color.value}`} />
-                                                <p>{color.name}</p>
-                                            </div>
-
-                                        </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
                         </div>
                         <div className='flex justify-end items-end'>
                             <Button className="" type="submit">Add Category</Button>

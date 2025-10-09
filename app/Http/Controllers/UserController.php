@@ -7,9 +7,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
+use function Pest\Laravel\get;
+
 class UserController extends Controller
 {
     public function getTotalByType($type) {
+
         return Transaction::whereHas('category', function($query) use ($type) {
             $query->where('type', $type);
         })
@@ -30,6 +33,7 @@ class UserController extends Controller
             'income' => $this->getTotalByType('income'),
             'expenses' => $this->getTotalByType('expenses'),
             'balance' => number_format( $this->getTotalByType('income') - $this->getTotalByType('expenses'), 2),
+            'category' => []
 
         ];
         $categorPercentage = $this->getCategoryPercentage();

@@ -92,7 +92,7 @@ class TransactionController extends Controller
     public function categoryFilter(Request $request) {
         $filters = $request->input('filter');
 
-        $category_id = $filters['category_id'] ?? null;
+        $category_id = isset($filters['category_id']) ? (int)$filters['category_id'] : null;
         $start_date = $filters['start_date'] ?? null ;
         $end_date = $filters['end_date'] ?? null;
 
@@ -110,13 +110,10 @@ class TransactionController extends Controller
         $transaction = $transaction->orderBy('created_at', 'desc')->paginate(8)->appends($request->query());
 
         $category  = Category::where('user_id', Auth::user()->id)->get();
-        return Inertia::render('Transaction/Index', compact('transaction', 'category', 'filters'));
+        $view = $transaction->count() > 0 ? 'Transaction/Index' : 'Transaction/NoTransaction';
+        return Inertia::render($view, compact('transaction', 'category', 'filters'));
+        // return Inertia::render('Transaction/Index', compact('transaction', 'category', 'filters'));
 
-        // if ($id == 0) {
-        //     return redirect()->route('transaction.index');
-        // }
-        // $transaction = Transaction::where('category_id', $id)->with('category')->paginate(8);
-        // $category = Category::where('user_id', Auth::user()->id)->get();
-        // return Inertia::render('Transaction/Index', compact('transaction', 'category'));
+
     }
 }
