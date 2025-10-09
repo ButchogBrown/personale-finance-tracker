@@ -21,7 +21,7 @@ class TransactionFactory extends Factory
             'user_id' => 1,
             // 'category_id' => Category::inRandomOrder()->first()->id,
             'amount' => $this->faker->randomFloat(2,10, 500),
-            'description' => $this->faker->text(),
+            'description' => $this->faker->text(20),
             'created_at' => $this->faker->dateTimeBetween('2015-01-01', '2025-12-31')
         ];
     }

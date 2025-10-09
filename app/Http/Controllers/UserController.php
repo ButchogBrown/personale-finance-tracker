@@ -46,6 +46,7 @@ class UserController extends Controller
                 'percentage' => round(($data->total / $totalTransacntion) * 100, 2)
             ];
         }
-        return Inertia::render('Note/Index', compact('datas'));
+        $recenTransaction = Transaction::with('category')->latest('created_at')->limit(10)->get();
+        return Inertia::render('Note/Index', compact('datas', 'recenTransaction'));
     }
 }

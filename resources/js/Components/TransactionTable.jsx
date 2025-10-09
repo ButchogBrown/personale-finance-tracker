@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Table, TableBody, TableHead, TableHeader, TableRow, TableCell } from "@/components/ui/table";
 import { Pen, Trash2 } from "lucide-react";
 
-export function TransactionTable({ transaction, handleEdit, handleDelete }) {
-    // const [transaction, setTransaction] = useState(initialTransaction);
+export function TransactionTable({ transaction: initialTransaction, handleEdit, handleDelete }) {
+    const [transaction, setTransaction] = useState(initialTransaction);
 
     return (
         <Table className="mt-5">

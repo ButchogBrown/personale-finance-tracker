@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Inertia;
 
 class CategoriesController extends Controller
@@ -12,7 +14,8 @@ class CategoriesController extends Controller
      */
     public function index()
     {
-        return Inertia::render('Category/Index', []);
+        $category = Category::all()->groupBy('type');
+        return Inertia::render('Category/Index', compact('category'));
     }
 
     /**
@@ -28,7 +31,17 @@ class CategoriesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'name' => 'required|unique:categories,name',
+            'type' => 'required|string|in:income,expenses'
+        ]);
+        Category::create(array_merge($validatedData, [
+            'user_id' => Auth::user()->id,
+            'created_at' => now()
+        ]));
+
+        return redirect()->route('category.index')->with('message', 'Successfully created a form');
+
     }
 
     /**
@@ -50,16 +63,23 @@ class CategoriesController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request,  Category $category)
     {
-        //
+        $validatedData = $request->validate([
+            'name' => 'required|unique:categories,name,' . $category->id,
+            'type' => 'required|string|in:income,expenses'
+        ]);
+        $category->update(array_merge($validatedData, [
+            'updated_at' => now()
+        ]));
+
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Category $category)
     {
-        //
+        $category->delete();
     }
 }

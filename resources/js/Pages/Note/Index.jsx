@@ -6,8 +6,9 @@ import { Head, usePage } from '@inertiajs/react';
 import { TrendingUp, TrendingDown, DollarSign } from 'lucide-react';
 import { PieChart, Pie, Tooltip, Legend, Cell } from "recharts";
 
-export default function Index() {
+export default function Index( {recenTransaction} ) {
     const { datas } = usePage().props;
+    console.log(recenTransaction)
     const stats = [
         {
             label: 'Total Income',
@@ -42,12 +43,12 @@ export default function Index() {
             <Head title='Dashboard' />
             <HeaderSection title="Dashboared" />
 
-            <div className='w-full bg-pink'>
-                <section className='ml-10 mr-10 mt-5'>
+            <div className='w-full '>
+                <section className='ml-5 mr-5 mt-5'>
 
                     <ul className='flex justify-between gap-4 w-full'>
                         {stats.map((item, index) => (
-                            <li key={index} className='border h-40 rounded-lg p-5 flex-1 flex flex-col justify-between'>
+                            <li key={index} className='border h-40 rounded-lg p-5 flex-1 flex flex-col justify-between bg-white'>
                                 <div className='flex justify-between items-center'>
                                     <p>{item.label}</p>
                                     <item.icon size={30} strokeWidth={3} color={item.icon_color}/>
@@ -59,8 +60,8 @@ export default function Index() {
 
                 </section>
 
-                <section className='m-10 flex justify-between gap-5'>
-                    <div className='border rounded-lg w-fit p-5'>
+                <section className='m-5 flex justify-between gap-5'>
+                    <div className='border rounded-lg w-fit p-5 bg-white'>
                         <h5>Expenses by Category</h5>
                         <PieChart width={400} height={400}>
                             <Pie
@@ -80,44 +81,20 @@ export default function Index() {
                             <Legend />
                         </PieChart>
                     </div>
-                    <div className='border rounded-lg flex-1 p-5'>
+                    <div className='border rounded-lg flex-1 p-5 bg-white'>
                         <h5 className='mb-5'>Recent Transaction</h5>
-                        <ul className='space-y-4'>
-                            <li className='w-full bg-gray-200 flex justify-between p-3 rounded-lg items-center'>
-                                <div>
-                                    <p className='font-semibold'>Grocery Store</p>
-                                    <span className='text-sm text-gray-600'>Food | 2024-01-1</span>
-                                </div>
-                                <p className='text-red-500 font-semibold'>$85.5</p>
-                            </li>
-                            <li className='w-full bg-gray-200 flex justify-between p-3 rounded-lg items-center'>
-                                <div>
-                                    <p className='font-semibold'>Grocery Store</p>
-                                    <span className='text-sm text-gray-600'>Food | 2024-01-1</span>
-                                </div>
-                                <p className='text-blue-500 font-semibold'>$85.5</p>
-                            </li>
-                            <li className='w-full bg-gray-200 flex justify-between p-3 rounded-lg items-center'>
-                                <div>
-                                    <p className='font-semibold'>Grocery Store</p>
-                                    <span className='text-sm text-gray-600'>Food | 2024-01-1</span>
-                                </div>
-                                <p className='text-green-500 font-semibold'>$85.5</p>
-                            </li>
-                            <li className='w-full bg-gray-200 flex justify-between p-3 rounded-lg items-center'>
-                                <div>
-                                    <p className='font-semibold'>Grocery Store</p>
-                                    <span className='text-sm text-gray-600'>Food | 2024-01-1</span>
-                                </div>
-                                <p className='text-green-500 font-semibold'>$85.5</p>
-                            </li>
-                            <li className='w-full bg-gray-200 flex justify-between p-3 rounded-lg items-center'>
-                                <div>
-                                    <p className='font-semibold'>Grocery Store</p>
-                                    <span className='text-sm text-gray-600'>Food | 2024-01-1</span>
-                                </div>
-                                <p className='text-red-500 font-semibold'>$85.5</p>
-                            </li>
+                        <ul className='space-y-2'>
+                            {recenTransaction.map((item) => (
+                                <li className='w-full bg-gray-100 flex justify-between p-3 rounded-lg items-center'>
+                                    <div>
+                                        <p className='text-black'>{item.description}</p>
+                                        <span className='text-sm text-gray-500'>{item.category.name} &bull;  {new Date(item.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                                    </div>
+                                    {item.category.type == 'income' ? <p className='text-green-500 font-semibold'>+$85.5</p> : <p className='text-red-500 font-semibold'>-$85.5</p>}
+
+                                </li>
+                            ))}
+
                         </ul>
                     </div>
                 </section>
