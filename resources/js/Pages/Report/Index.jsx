@@ -70,25 +70,25 @@ export default function Index({transaction, monthlyData, yearlyData, savingRepor
             <div className='m-5 ml-5 '>
                 <section>
                     <ul className='flex justify-between gap-5'>
-                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
+                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-gradient-to-b from-white via-gray-50 to-gray-200 p-7'>
                             <h5 className='font-semibold text-gray-600'>Total Income ({transaction.year})</h5>
                             <h2 className='text-2xl text-green-600 font-bold'>${transaction.totalIncome}</h2>
                         </li>
-                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
+                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-gradient-to-b from-white via-gray-50 to-gray-200 p-7'>
                             <h5 className='font-semibold text-gray-600'>Total Expenses ({transaction.year})</h5>
                             <h2 className='text-2xl text-red-600 font-bold'>${transaction.totalExpenses}</h2>
                         </li>
-                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
+                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-gradient-to-b from-white via-gray-50 to-gray-200 p-7'>
                             <h5 className='font-semibold text-gray-600'>Avg Monthly Income</h5>
                             <h2 className='text-2xl text-blue-600 font-bold'>${transaction.avgIncome}</h2>
                         </li>
-                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-white p-7'>
+                        <li className='flex-1 border rounded-lg flex h-40 flex-col justify-between bg-gradient-to-b from-white via-gray-50 to-gray-200 p-7'>
                             <h5 className='font-semibold text-gray-600'>Avg Monthly Expenses</h5>
                             <h2 className='text-2xl text-orange-600 font-bold'>${transaction.avgExpenses}</h2>
                         </li>
                     </ul>
                 </section>
-                <section className='mt-5 bg-white flex justify-center p-8 flex-col rounded-xl border w-full h-[450px]'>
+                <section className='mt-5 bg-gradient-to-b from-white via-gray-50 to-gray-200 flex justify-center p-8 flex-col rounded-xl border w-full h-[450px]'>
                     <div className='flex justify-between align-center mb-5'>
                         <h5 className='text-gray-700 font-bold'>Expenses Over Time</h5>
                         <DropdownMenu>
@@ -127,7 +127,7 @@ export default function Index({transaction, monthlyData, yearlyData, savingRepor
                     </ResponsiveContainer>
 
                 </section>
-                <section className='mt-5 bg-white flex p-8 flex-col rounded-xl border'>
+                <section className='mt-5 bg-gradient-to-b from-white via-gray-50 to-gray-200 flex p-8 flex-col rounded-xl border'>
                     <h5 className='mb-8'>Saving Analysis</h5>
                     <ul className='flex justify-between items-center ml-20 mr-20'>
                         <li className='flex flex-col justify-center text-center'>

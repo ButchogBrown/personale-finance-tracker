@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { Table, TableBody, TableHead, TableHeader, TableRow, TableCell } from "@/components/ui/table";
 import { Pen, Trash2 } from "lucide-react";
+import { constructNow } from 'date-fns';
 
 export function TransactionTable({ transaction: initialTransaction, handleEdit, handleDelete }) {
     const [transaction, setTransaction] = useState(initialTransaction);
-
+    console.log(transaction);
     return (
         <Table className="mt-5">
             <TableHeader>
@@ -28,7 +29,7 @@ export function TransactionTable({ transaction: initialTransaction, handleEdit, 
                         </TableCell>
                         <TableCell>{item.category.name}</TableCell>
                         <TableCell>{item.description}</TableCell>
-                        <TableCell>${item.amount}</TableCell>
+                        <TableCell className={item.category.type == 'income' ? 'text-green-500' : 'text-red-500'}>${item.amount}</TableCell>
                         <TableCell className="flex items-center gap-2">
                             <Pen
                                 size={20}

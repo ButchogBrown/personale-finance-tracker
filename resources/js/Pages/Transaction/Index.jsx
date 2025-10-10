@@ -5,7 +5,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Layout from '@/Layouts/layout';
 import { Head, useForm, usePage, Link, router } from '@inertiajs/react';
 import { Inertia } from '@inertiajs/inertia';
-import { TrendingUp, TrendingDown, DollarSign, Search, ChevronDown, Plus, Pen, Trash2, X, CircleCheckBig, Calendar } from 'lucide-react';
+import { TrendingUp, TrendingDown, DollarSign, Search, ChevronDown, Plus, Pen, Trash2, X, CircleCheckBig, Calendar, IndianRupee } from 'lucide-react';
 import { Label } from "@/components/ui/label"
 import { PieChart, Pie, Tooltip, Legend, Cell } from "recharts";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -27,8 +27,7 @@ import Pagination from '@/Components/Pagination';
 import axios from 'axios';
 import { TransactionTable } from '@/Components/TransactionTable';
 
-export default function Index({category: initialCategory, transaction: initialTransaction, filters: initialFilters }) {
-
+    export default function Index({category: initialCategory, transaction: initialTransaction, filters: initialFilters }) {
     const [open, setOpen] = useState(false);
     const [transaction, setTransaction] = useState(initialTransaction);
     const [category, setCategory] = useState(initialCategory);
@@ -40,7 +39,8 @@ export default function Index({category: initialCategory, transaction: initialTr
         category_id: '',
         created_at: '',
         amount: '',
-        description: ''
+        description: '',
+        search: '',
     });
 
     const handleDelete = (id) => {
@@ -98,7 +98,7 @@ export default function Index({category: initialCategory, transaction: initialTr
 
         router.visit(route('transactions.categoryFilter'), {data: {filter: newFilter}}, {
             preserveState: true,
-            replace: true
+            replace: true,
         })
     }
     useEffect(() => {
@@ -117,6 +117,11 @@ export default function Index({category: initialCategory, transaction: initialTr
             replace: true
         });
     }
+
+    const handleKeyDown = (e) => {
+        if(e.key === 'Enter') handleFilterChange('search', e.target.value);
+    }
+
     return (
     <Layout
         header={
@@ -138,19 +143,19 @@ export default function Index({category: initialCategory, transaction: initialTr
         <div className='w-full'>
             <div className='m-5 '>
                 <ToastContainer position='top-right' autoClose={3000} theme='colored' />
-                <div className='bg-white border rounded-lg p-5 mt-5 '>
+                <div className='bg-gradient-to-b from-white via-gray-50 to-gray-200 border rounded-lg p-5 mt-5 '>
                     <h5>All Transaction (8)</h5>
                     <ul className='mt-5'>
                         <li className='flex justify-between gap-5'>
                             <div className='flex-[4] relative'>
-                                <Input type="text" placeholder="Search transaction..."
+                                <Input type="text" placeholder="Search transaction..."  onKeyDown={ (e) => handleKeyDown(e) } onChange={(e) => setFilter({ ...filter, search: e.target.value })}  value={filter.search || ''}
                                     className="bg-gray-100 pl-10 pr-4 py-2 border rounded-lg w-full" />
                                 <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400' />
                             </div>
                             <div className='flex-[1] flex justify-center items-center gap-4'>
-                                <Select onValueChange={(value)=>handleFilterChange('category_id', value)} value={String(filter.category_id)} >
+                                <Select onValueChange={(value)=>handleFilterChange('category_id', value)} value={ String(filter.category_id) || '0'} >
                                     <SelectTrigger>
-                                        <SelectValue placeholder="All Categories" />
+                                        <SelectValue value="0">All Categories</SelectValue>
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value='0'>All Categories</SelectItem>

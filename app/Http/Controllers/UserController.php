@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
@@ -30,8 +31,8 @@ class UserController extends Controller
     }
     public function dashboard() {
         $datas = [
-            'income' => $this->getTotalByType('income'),
-            'expenses' => $this->getTotalByType('expenses'),
+            'income' => number_format($this->getTotalByType('income'), 2),
+            'expenses' => number_format( $this->getTotalByType('expenses'), 2),
             'balance' => number_format( $this->getTotalByType('income') - $this->getTotalByType('expenses'), 2),
             'category' => []
 
@@ -46,7 +47,16 @@ class UserController extends Controller
                 'percentage' => round(($data->total / $totalTransacntion) * 100, 2)
             ];
         }
-        $recenTransaction = Transaction::with('category')->latest('created_at')->limit(10)->get();
+        $recenTransaction = Transaction::with('category')->latest('created_at')->limit(7)->get();
+            // return Inertia::render('Dashboard');
         return Inertia::render('Note/Index', compact('datas', 'recenTransaction'));
+    }
+
+    public function logout(Request $request) {
+        Auth::logout();
+        $this->session()->invalidate();
+        $this->session()->regenerateToken();
+        return redirect('/login');
+
     }
 }

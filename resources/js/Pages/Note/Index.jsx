@@ -48,7 +48,7 @@ export default function Index( {recenTransaction} ) {
 
                     <ul className='flex justify-between gap-4 w-full'>
                         {stats.map((item, index) => (
-                            <li key={index} className='border h-40 rounded-lg p-5 flex-1 flex flex-col justify-between bg-white'>
+                            <li key={index} className='border h-40 rounded-lg p-5 flex-1 flex flex-col justify-between bg-gradient-to-b from-white via-gray-50 to-gray-200'>
                                 <div className='flex justify-between items-center'>
                                     <p>{item.label}</p>
                                     <item.icon size={30} strokeWidth={3} color={item.icon_color}/>
@@ -61,7 +61,7 @@ export default function Index( {recenTransaction} ) {
                 </section>
 
                 <section className='m-5 flex justify-between gap-5'>
-                    <div className='border rounded-lg w-fit p-5 bg-white'>
+                    <div className='border rounded-lg w-fit p-5 bg-gradient-to-b from-white via-gray-50 to-gray-200 h-fit'>
                         <h5>Expenses by Category</h5>
                         <PieChart width={400} height={400}>
                             <Pie
@@ -71,7 +71,7 @@ export default function Index( {recenTransaction} ) {
                                 cx="50%"
                                 cy="50%"
                                 outerRadius={120}
-                                label
+                                label={({ value }) => `${value}%`}
                             >
                                 {datas.category.map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={`#${Math.floor(Math.random() * 16777215).toString(16)}`} />
@@ -81,11 +81,11 @@ export default function Index( {recenTransaction} ) {
                             <Legend />
                         </PieChart>
                     </div>
-                    <div className='border rounded-lg flex-1 p-5 bg-white'>
+                    <div className='border rounded-lg flex-1 p-5 bg-gradient-to-b from-white via-gray-50 to-gray-200'>
                         <h5 className='mb-5'>Recent Transaction</h5>
                         <ul className='space-y-2'>
                             {recenTransaction.map((item) => (
-                                <li className='w-full bg-gray-100 flex justify-between p-3 rounded-lg items-center'>
+                                <li className='w-full bg-gray-50 flex justify-between p-3 rounded-lg items-center'>
                                     <div>
                                         <p className='text-black'>{item.description}</p>
                                         <span className='text-sm text-gray-500'>{item.category.name} &bull;  {new Date(item.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>

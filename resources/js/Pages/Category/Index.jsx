@@ -112,7 +112,7 @@ export default function Index({ category }) {
 
             <div className='m-5 ml-5 h-screen '>
                 <ToastContainer position='top-right' autoClose={3000} theme='colored' />
-                <section className='mt-10 border rounded-lg p-5 bg-white flex gap-5'>
+                <section className='mt-10 border rounded-lg p-5 bg-gradient-to-b from-white via-gray-50 to-gray-200 flex gap-5'>
                     {Object.entries(category).map(( [type, items] ) => (
                         <div key={type}>
                             <div className='flex justify-start items-center gap-2 mb-10'>

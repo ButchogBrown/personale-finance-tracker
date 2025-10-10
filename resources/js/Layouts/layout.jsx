@@ -13,7 +13,7 @@ export default function Layout({ children }) {
         >
         <div className="flex min-h-screen w-screen">
             <AppSidebar/>
-            <main className="flex-1 bg-gray-50">
+            <main className="flex-1 bg-white">
                 {children}
             </main>
         </div>

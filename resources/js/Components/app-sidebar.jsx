@@ -42,10 +42,11 @@ const items = [
   },
   {
     title: "Settings",
-    url: "#",
+    url: route('profile.edit'),
     icon: Settings,
-    active: ''
+    active: 'profile.edit'
   },
+
 ]
 
 export function AppSidebar() {
