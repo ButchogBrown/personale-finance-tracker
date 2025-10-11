@@ -111,11 +111,11 @@ class TransactionController extends Controller
         if($end_date !== null) $transaction->where('created_at', '<=', $end_date);
         if($search !== null ) $transaction->where('description', 'like', '%' . $search . '%');
 
-        $transactions = $transaction->where('user_id', Auth::id())->orderBy('created_at', 'desc')->paginate(10)->appends($request->query());
+        $transaction = $transaction->where('user_id', Auth::id())->orderBy('created_at', 'desc')->paginate(10)->appends($request->query());
 
         $category  = Category::where('user_id', Auth::user()->id)->get();
         $view = $transaction->count() > 0 ? 'Transaction/Index' : 'Transaction/NoTransaction';
-        return Inertia::render($view, compact('transactions', 'category', 'filters'));
+        return Inertia::render($view, compact('transaction', 'category', 'filters'));
 
 
     }

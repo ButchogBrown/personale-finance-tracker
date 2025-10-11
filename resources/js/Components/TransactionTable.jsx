@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Table, TableBody, TableHead, TableHeader, TableRow, TableCell } from "@/components/ui/table";
 import { Pen, Trash2 } from "lucide-react";
 import { constructNow } from 'date-fns';
+import { usePage } from '@inertiajs/react';
 
-export function TransactionTable({ transaction: initialTransaction, handleEdit, handleDelete }) {
-    const [transaction, setTransaction] = useState(initialTransaction);
+export function TransactionTable({ handleEdit, handleDelete }) {
+    // const [transaction, setTransaction] = useState(initialTransaction);]
+    const { transaction } = usePage().props;
     console.log(transaction);
     return (
         <Table className="mt-5">
