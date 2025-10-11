@@ -30,7 +30,10 @@ export default function Login({ status, canResetPassword }) {
                     {status}
                 </div>
             )}
-
+            <div className='flex flex-col text-center'>
+                <h5 className='text-xl font-bold text-gray-800'>Welcome back!</h5>
+                <p className='text-gray-800 mt-1 mb-10 text-sm'>Enter your credential to manage you  account.</p>
+            </div>
             <form onSubmit={submit}>
                 <div>
                     <InputLabel htmlFor="email" value="Email" />
@@ -65,7 +68,7 @@ export default function Login({ status, canResetPassword }) {
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
-                <div className="mt-4 block">
+                {/* <div className="mt-4 block">
                     <label className="flex items-center">
                         <Checkbox
                             name="remember"
@@ -78,22 +81,42 @@ export default function Login({ status, canResetPassword }) {
                             Remember me
                         </span>
                     </label>
+                </div> */}
+                <div>
+                    <div className="mt-4 flex items-center justify-end">
+
+                        <PrimaryButton className="flex justify-center w-full text-center" disabled={processing}>
+                            Log in
+                        </PrimaryButton>
+
+                    </div>
+                    <div className='text-center mt-5'>
+                        {canResetPassword && (
+                            <Link
+                                href={route('password.request')}
+                                className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            >
+                                Forgot your password?
+                            </Link>
+                        )}
+                    </div>
+                    <div >
+                        <div class="flex items-center mt-8">
+                            <div class="flex-grow border-t border-gray-300"></div>
+                            <span class="mx-4 text-gray-500 text-sm">DEMO ACCOUNT</span>
+                            <div class="flex-grow border-t border-gray-300"></div>
+                        </div>
+                        <div className='flex flex-col justify-center items-center text-gray-500 mt-10 mb-10'>
+                            <p>Demo credential</p>
+                            <p><strong>Email:</strong> butchogbrown@gmail.com</p>
+                            <p><strong>Password:</strong> 12345678</p>
+                        </div>
+
+                    </div>
+
+
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
-                    {canResetPassword && (
-                        <Link
-                            href={route('password.request')}
-                            className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                        >
-                            Forgot your password?
-                        </Link>
-                    )}
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Log in
-                    </PrimaryButton>
-                </div>
             </form>
         </GuestLayout>
     );

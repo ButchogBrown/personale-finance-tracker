@@ -30,6 +30,7 @@ import { TransactionTable } from '@/Components/TransactionTable';
     export default function Index({category: initialCategory, transaction: initialTransaction, filters: initialFilters }) {
     const [open, setOpen] = useState(false);
     const [transaction, setTransaction] = useState(initialTransaction);
+    console.log(transaction);
     const [category, setCategory] = useState(initialCategory);
     const { editTransaction, flash, errors } = usePage().props;
     const [filter, setFilter] = useState(() => initialFilters || {});
@@ -143,7 +144,7 @@ import { TransactionTable } from '@/Components/TransactionTable';
         <div className='w-full'>
             <div className='m-5 '>
                 <ToastContainer position='top-right' autoClose={3000} theme='colored' />
-                <div className='bg-gradient-to-b from-white via-gray-50 to-gray-200 border rounded-lg p-5 mt-5 '>
+                <div className='bg-white border rounded-lg p-5 mt-5 '>
                     <h5>All Transaction (8)</h5>
                     <ul className='mt-5'>
                         <li className='flex justify-between gap-5'>
@@ -155,7 +156,7 @@ import { TransactionTable } from '@/Components/TransactionTable';
                             <div className='flex-[1] flex justify-center items-center gap-4'>
                                 <Select onValueChange={(value)=>handleFilterChange('category_id', value)} value={ String(filter.category_id) || '0'} >
                                     <SelectTrigger>
-                                        <SelectValue value="0">All Categories</SelectValue>
+                                        <SelectValue value="0">All Category</SelectValue>
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value='0'>All Categories</SelectItem>

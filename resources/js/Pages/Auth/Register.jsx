@@ -2,8 +2,10 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
+import { Button } from '@/Components/ui/button';
 import GuestLayout from '@/Layouts/GuestLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
+import { Lock, Mail, UserRound } from 'lucide-react';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -25,59 +27,68 @@ export default function Register() {
         <GuestLayout>
             <Head title="Register" />
 
+            <div className='flex flex-col text-center'>
+                <h5 className='text-xl font-bold text-gray-800'>Create an Account</h5>
+                <p className='text-gray-800 mt-1 mb-10 text-sm'>Sign up to start tracking your finances.</p>
+            </div>
+
             <form onSubmit={submit}>
-                <div>
-                    <InputLabel htmlFor="name" value="Name" />
+                <div className='relative'>
+                    <InputLabel htmlFor="name" value="Full Name " />
 
                     <TextInput
                         id="name"
                         name="name"
                         value={data.name}
-                        className="mt-1 block w-full"
+                        placeholder="Enter your full name "
+                        className="mt-1 block w-full px-10"
                         autoComplete="name"
                         isFocused={true}
                         onChange={(e) => setData('name', e.target.value)}
                         required
                     />
-
+                    <UserRound className='absolute bottom-2 left-3 text-gray-400' size={20}/>
                     <InputError message={errors.name} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
-                    <InputLabel htmlFor="email" value="Email" />
+                <div className="mt-4 relative">
+                    <InputLabel htmlFor="email" value="Email Address" />
 
                     <TextInput
                         id="email"
                         type="email"
                         name="email"
+                        placeholder="Enter your email"
                         value={data.email}
-                        className="mt-1 block w-full"
+                        className="mt-1 block w-full px-10"
                         autoComplete="username"
                         onChange={(e) => setData('email', e.target.value)}
                         required
-                    />
 
+                    />
+                    <Mail className='absolute bottom-2 left-3 text-gray-400' size={20}/>
                     <InputError message={errors.email} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-4 relative">
                     <InputLabel htmlFor="password" value="Password" />
 
                     <TextInput
                         id="password"
                         type="password"
                         name="password"
+                        placeholder="Create a password"
                         value={data.password}
-                        className="mt-1 block w-full"
+                        className="mt-1 block w-full px-10"
                         autoComplete="new-password"
                         onChange={(e) => setData('password', e.target.value)}
                         required
                     />
-
+                    <Lock className='absolute bottom-2 left-3 text-gray-400' size={20}/>
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-4 relative">
                     <InputLabel
                         htmlFor="password_confirmation"
                         value="Confirm Password"
@@ -87,15 +98,16 @@ export default function Register() {
                         id="password_confirmation"
                         type="password"
                         name="password_confirmation"
+                        placeholder="Confirm your password"
                         value={data.password_confirmation}
-                        className="mt-1 block w-full"
+                        className="mt-1 block w-full px-10"
                         autoComplete="new-password"
                         onChange={(e) =>
                             setData('password_confirmation', e.target.value)
                         }
                         required
                     />
-
+                    <Lock className='absolute bottom-2 left-3 text-gray-400' size={20}/>
                     <InputError
                         message={errors.password_confirmation}
                         className="mt-2"
@@ -103,17 +115,30 @@ export default function Register() {
                 </div>
 
                 <div className="mt-4 flex items-center justify-end">
+
+                    <div className='w-full'>
+                        <PrimaryButton className="w-full flex justify-center" disabled={processing}>
+                            Register
+                        </PrimaryButton>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center mt-8">
+                    <div class="flex-grow border-t border-gray-300"></div>
+                    <span class="mx-4 text-gray-500 text-sm">OR SIGN UP WITH</span>
+                    <div class="flex-grow border-t border-gray-300"></div>
+                </div>
+                <div className='flex justify-between gap-3 mt-5'>
+                    <Button className="flex-1">Googe</Button>
+                    <Button className="flex-1">GitHub</Button>
+                </div>
                     <Link
                         href={route('login')}
-                        className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        className="flex justify-center mt-10 rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                     >
-                        Already registered?
+                        Already registered? <strong>Log in</strong>
                     </Link>
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Register
-                    </PrimaryButton>
-                </div>
             </form>
         </GuestLayout>
     );

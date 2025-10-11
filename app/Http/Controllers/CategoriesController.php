@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 
 class CategoriesController extends Controller
@@ -14,7 +15,9 @@ class CategoriesController extends Controller
      */
     public function index()
     {
-        $category = Category::all()->groupBy('type');
+        $category = Category::all()->where('user_id', Auth::id())->groupBy('type');
+        
+        $view = $category ? 'EmptyPage/Category' : 'Category/Index';
         return Inertia::render('Category/Index', compact('category'));
     }
 
@@ -32,7 +35,10 @@ class CategoriesController extends Controller
     public function store(Request $request)
     {
         $validatedData = $request->validate([
-            'name' => 'required|unique:categories,name',
+            'name' => ['required',
+                Rule::unique('categories')->where(function ($query) use ($request) {
+                    $query->where('user_id', Auth::id());
+                })],
             'type' => 'required|string|in:income,expenses'
         ]);
         Category::create(array_merge($validatedData, [

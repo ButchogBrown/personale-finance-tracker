@@ -17,6 +17,7 @@ class UserController extends Controller
         return Transaction::whereHas('category', function($query) use ($type) {
             $query->where('type', $type);
         })
+        ->where('transactions.user_id', Auth::id())
         ->whereMonth('created_at',now()->month)
         ->whereYear('created_at', now()->year)
         ->sum('amount');
@@ -24,6 +25,7 @@ class UserController extends Controller
     public function getCategoryPercentage() {
         return Transaction::join('categories', 'transactions.category_id', '=', 'categories.id')
                 ->select('category_id', 'categories.name as category_name', DB::raw('COUNT(*) as total'))
+                ->where('categories.user_id', Auth::user()->id)
                 ->whereMonth('transactions.created_at', now()->month)
                 ->whereYear('transactions.created_at', now()->year)
                 ->groupBy('category_id', 'categories.name')
@@ -37,6 +39,7 @@ class UserController extends Controller
             'category' => []
 
         ];
+        
         $categorPercentage = $this->getCategoryPercentage();
         $totalTransacntion = $categorPercentage->sum('total');
 
@@ -47,7 +50,7 @@ class UserController extends Controller
                 'percentage' => round(($data->total / $totalTransacntion) * 100, 2)
             ];
         }
-        $recenTransaction = Transaction::with('category')->latest('created_at')->limit(7)->get();
+        $recenTransaction = Transaction::with('category')->where('user_id', Auth::user()->id)->latest('created_at')->limit(7)->get();
             // return Inertia::render('Dashboard');
         return Inertia::render('Note/Index', compact('datas', 'recenTransaction'));
     }

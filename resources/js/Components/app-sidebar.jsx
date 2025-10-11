@@ -56,23 +56,28 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="font-bold text-2xl p-10">
-            <DollarSign size={200} strokeWidth={3} className="text-green-500" />
-            Finance Tracker
+          <SidebarGroupLabel className="font-bold text-2xl p-10 border-b">
+            <div className="flex justify-center items-center ">
+                <DollarSign size={30} strokeWidth={3}  />
+                <h1>Finance Tracker</h1>
+            </div>
           </SidebarGroupLabel>
-          <SidebarGroupContent >
+          <SidebarGroupContent className="mt-5">
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
+                  <SidebarMenuButton asChild className="mt-2">
+
                     <NavLink
                         key={item.title}
                         href={item.url}
                         active={route().current(item.active) === true}
                     >
+                        <div className="flex gap-2 text-lg ml-5">
+                            <item.icon />
+                            <span>{item.title}</span>
+                        </div>
 
-                      <item.icon />
-                      <span>{item.title}</span>
                     </NavLink>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

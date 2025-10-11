@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Transaction;
 use Carbon\Month;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 
@@ -21,6 +22,7 @@ class ReportController extends Controller
         $endOfYear = now()->endOfYear();
 
         return Transaction::with('category')
+            ->where('user_id', Auth::id())
             ->whereBetween('created_at', [$startOfYear, $endOfYear])
             ->whereHas('category', function($query)use ($type) {
                 $query->where('type', $type);
@@ -30,6 +32,7 @@ class ReportController extends Controller
 
         $transaction = Transaction::with('category')
             ->selectRaw('YEAR(created_at) as year, month(created_at) as month, sum(amount) as total')
+            ->where('user_id', Auth::id())
             ->whereBetween('created_at', [now()->subYear(2)->startOfMonth(), now()->endOfYear()])
             ->whereHas('category', function($query) use ($type) {
                 $query->where('type', $type);
@@ -55,6 +58,7 @@ class ReportController extends Controller
                     SUM(CASE WHEN c.type = 'income' THEN t.amount ELSE 0 END) AS income,
                     SUM(CASE WHEN c.type = 'expenses' THEN t.amount ELSE 0 END) AS expenses
                 ")
+                ->where('t.user_id', Auth::id())
                 ->whereBetween('t.created_at', [now()->startOfYear(), now()->endOfYear()])
                 ->groupBy(DB::raw('MONTHNAME(t.created_at), MONTH(t.created_at)'))
                 ->orderBy('month_number')
