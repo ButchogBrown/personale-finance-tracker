@@ -7,48 +7,7 @@ import { TrendingUp, TrendingDown, DollarSign, Search, ChevronDown, Plus, Pen, T
 import { Button } from '@/Components/ui/button';
 import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuPortal,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-// const monthlyData = [
-//     { name: 'Jan', income: 4000, expenses: 2500 },
-//     { name: 'Feb', income: 4200, expenses: 1000 },
-//     { name: 'Mar', income: 3800, expenses: 2200 },
-//     { name: 'Apr', income: 4500, expenses: 300 },
-//     { name: 'May', income: 4000, expenses: 2500 },
-//     { name: 'June', income: 4200, expenses: 500 },
-//     { name: 'July', income: 3800, expenses: 2200 },
-//     { name: 'August', income: 4500, expenses: 2700 },
-//     { name: 'Septembe', income: 4000, expenses: 200 },
-//     { name: 'October', income: 4200, expenses: 3000 },
-//     { name: 'November', income: 3800, expenses: 2200 },
-//     { name: 'December', income: 4500, expenses: 5000 }
-// ];
-// const yearlyData = [
-//     { name: '2000', income: 4000, expenses: 4000 },
-//     { name: '2001', income: 4200, expenses: 30 },
-//     { name: '2002', income: 3800, expenses: 200 },
-//     { name: '2003', income: 4500, expenses: 300 },
-//     { name: '2004', income: 4000, expenses: 300 },
-//     { name: '2005', income: 4200, expenses: 500 },
-//     { name: '2006', income: 3800, expenses: 2200 },
-//     { name: '2007', income: 4500, expenses: 200 },
-//     { name: '2008', income: 4000, expenses: 200 },
-//     { name: '2009', income: 4200, expenses: 3000 },
-//     { name: '2010', income: 3800, expenses: 2200 },
-//     { name: '2010', income: 4500, expenses: 5000 }
-// ];
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub,  DropdownMenuSubContent,  DropdownMenuSubTrigger,  DropdownMenuTrigger, } from "@/components/ui/dropdown-menu"
 const COLORS = ["#0088FE", "#00C49F", "#FFBB28"];
 export default function Index({transaction, monthlyData, yearlyData, savingReport }) {
     console.log(monthlyData);
@@ -102,7 +61,7 @@ export default function Index({transaction, monthlyData, yearlyData, savingRepor
                         </DropdownMenu>
 
                     </div>
-                    <p className='text-gray-500'>Viewing: Monthly Data</p>
+                    <p className='text-gray-500'>Viewing: {view == 'monthly' ? 'Monthly' : 'Year'} Data</p>
 
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart

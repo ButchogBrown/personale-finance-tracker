@@ -7,36 +7,15 @@ import { TrendingUp, TrendingDown, DollarSign, Search, ChevronDown, Plus, Pen, T
 import { Button } from '@/Components/ui/button';
 import { useEffect, useState } from 'react';
 import NavLink from '@/Components/NavLink';
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow, } from "@/components/ui/table"
 import Modal from '@/Components/Modal';
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Select, SelectContent,  SelectItem,  SelectTrigger, SelectValue, } from "@/components/ui/select"
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import CategoryTable from '@/Components/CategoryTable';
 import EmptyCategory from '@/Components/EmptyCategory';
 
-
-const colors = [
-  { name: "Red", value: "bg-red-500" },
-  { name: "Green", value: "bg-green-500" },
-  { name: "Blue", value: "bg-blue-500" },
-];
-const COLORS = ["#0088FE", "#00C49F", "#FFBB28"];
 export default function Index({ category }) {
 
     const [open, setOpen] = useState(false);
@@ -122,8 +101,6 @@ export default function Index({ category }) {
                     }
 
                 </div>
-
-
             </div>
             <Modal
                 show={open}

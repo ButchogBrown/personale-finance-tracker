@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Auth\GoogleController;
 use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SocialLoginController;
 use App\Http\Controllers\Transaction;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
@@ -18,7 +20,11 @@ Route::get('/', function () {
         'phpVersion' => PHP_VERSION,
     ]);
 });
+Route::get('/auth/google', [GoogleController::class, 'redirectToGoogle'])->name('redirect.google');
+Route::get('/auth/google/callback', [GoogleController::class, 'handleGoogleCallback']);
 
+Route::get('auth/github', [SocialLoginController::class, 'redirectGithub'])->name('redirect.github');
+Route::get('auth/github/callback', [SocialLoginController::class, 'handleGithubCallback']);
 Route::get('/dashboard', [UserController::class, 'dashboard'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {

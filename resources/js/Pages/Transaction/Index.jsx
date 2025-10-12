@@ -135,9 +135,10 @@ import { TransactionTable } from '@/Components/TransactionTable';
         <Head title='Transaction' />
         <HeaderSection title="Transaction">
             <div className='relative'>
-                <Button className="w-40" onClick={()=> setOpen(true)}>
-                    Add Transaction</Button>
-                <Plus color='white' className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5' />
+                <Button className="pl-10"
+                    onClick={() => setOpen(true)}>
+                        Add Transaction</Button>
+                <Plus className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-white' />
             </div>
         </HeaderSection>
 

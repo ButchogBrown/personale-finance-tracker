@@ -15,12 +15,12 @@ class UserController extends Controller
     public function getTotalByType($type) {
 
         return Transaction::whereHas('category', function($query) use ($type) {
-            $query->where('type', $type);
-        })
-        ->where('transactions.user_id', Auth::id())
-        ->whereMonth('created_at',now()->month)
-        ->whereYear('created_at', now()->year)
-        ->sum('amount');
+                    $query->where('type', $type);
+                })
+                ->where('transactions.user_id', Auth::id())
+                ->whereMonth('created_at',now()->month)
+                ->whereYear('created_at', now()->year)
+                ->sum('amount');
     }
     public function getCategoryPercentage() {
         return Transaction::join('categories', 'transactions.category_id', '=', 'categories.id')
@@ -39,7 +39,6 @@ class UserController extends Controller
             'category' => []
 
         ];
-        
         $categorPercentage = $this->getCategoryPercentage();
         $totalTransacntion = $categorPercentage->sum('total');
 

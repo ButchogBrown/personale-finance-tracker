@@ -1,5 +1,6 @@
 import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
+import NavLink from '@/Components/NavLink';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import { Button } from '@/Components/ui/button';
@@ -130,8 +131,15 @@ export default function Register() {
                     <div class="flex-grow border-t border-gray-300"></div>
                 </div>
                 <div className='flex justify-between gap-3 mt-5'>
-                    <Button className="flex-1">Googe</Button>
-                    <Button className="flex-1">GitHub</Button>
+                    <a href={route('redirect.google')} className='flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="google logo" className='w-5' />
+                        Google
+                    </a>
+
+                    <a href={route('redirect.github')} className='flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
+                        <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="github logo" className='w-5' />
+                        Github
+                    </a>
                 </div>
                     <Link
                         href={route('login')}
