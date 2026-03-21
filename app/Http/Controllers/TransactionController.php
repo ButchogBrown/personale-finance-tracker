@@ -117,6 +117,5 @@ class TransactionController extends Controller
         $view = $transaction->count() > 0 ? 'Transaction/Index' : 'Transaction/NoTransaction';
         return Inertia::render($view, compact('transaction', 'category', 'filters'));
 
-
     }
 }

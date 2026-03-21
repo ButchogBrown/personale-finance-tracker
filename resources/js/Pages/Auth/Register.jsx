@@ -48,7 +48,7 @@ export default function Register() {
                         onChange={(e) => setData('name', e.target.value)}
                         required
                     />
-                    <UserRound className='absolute bottom-2 left-3 text-gray-400' size={20}/>
+                    <UserRound className='absolute bottom-3 left-3 text-gray-400' size={20}/>
                     <InputError message={errors.name} className="mt-2" />
                 </div>
 
@@ -67,7 +67,7 @@ export default function Register() {
                         required
 
                     />
-                    <Mail className='absolute bottom-2 left-3 text-gray-400' size={20}/>
+                    <Mail className='absolute bottom-3 left-3 text-gray-400' size={20}/>
                     <InputError message={errors.email} className="mt-2" />
                 </div>
 
@@ -85,7 +85,7 @@ export default function Register() {
                         onChange={(e) => setData('password', e.target.value)}
                         required
                     />
-                    <Lock className='absolute bottom-2 left-3 text-gray-400' size={20}/>
+                    <Lock className='absolute bottom-3 left-3 text-gray-400' size={20}/>
                     <InputError message={errors.password} className="mt-2" />
                 </div>
 
@@ -108,7 +108,7 @@ export default function Register() {
                         }
                         required
                     />
-                    <Lock className='absolute bottom-2 left-3 text-gray-400' size={20}/>
+                    <Lock className='absolute bottom-3 left-3 text-gray-400' size={20}/>
                     <InputError
                         message={errors.password_confirmation}
                         className="mt-2"
@@ -131,12 +131,12 @@ export default function Register() {
                     <div class="flex-grow border-t border-gray-300"></div>
                 </div>
                 <div className='flex justify-between gap-3 mt-5'>
-                    <a href={route('redirect.google')} className='flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
+                    <a href={route('redirect.google')} className='p-1 flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
                         <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="google logo" className='w-5' />
                         Google
                     </a>
 
-                    <a href={route('redirect.github')} className='flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
+                    <a href={route('redirect.github')} className='p-1 flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
                         <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="github logo" className='w-5' />
                         Github
                     </a>

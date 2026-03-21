@@ -26,6 +26,7 @@ class UserController extends Controller
         return Transaction::join('categories', 'transactions.category_id', '=', 'categories.id')
                 ->select('category_id', 'categories.name as category_name', DB::raw('COUNT(*) as total'))
                 ->where('categories.user_id', Auth::user()->id)
+                ->where('categories.type', 'expenses')
                 ->whereMonth('transactions.created_at', now()->month)
                 ->whereYear('transactions.created_at', now()->year)
                 ->groupBy('category_id', 'categories.name')

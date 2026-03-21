@@ -27,8 +27,12 @@ export default function Index({ category }) {
 
     const handleChange = (value, target) => {
         setData(target, value);
-
         clearErrors(target);
+    }
+
+    const clearFrom = () => {
+        setOpen(false);
+        reset();
     }
 
     const handleSubmit = (e) => {
@@ -36,18 +40,21 @@ export default function Index({ category }) {
 
         if(data.id) {
             put(route('category.update', data.id), {
-                onSuccess: () => toast.success('Category successfully edited!')
+                onSuccess: () => {
+                    toast.success('Category successfully edited!')
+                    clearFrom();
+                }
             })
         }else {
             post(route('category.store'), {
                 onSuccess: () => {
-                    toast.success('Category successfully created!')
-
+                    toast.success('Category successfully edited!')
+                    clearFrom();
                 },
             });
         }
-        setOpen(false);
-        reset();
+
+
 
     }
 

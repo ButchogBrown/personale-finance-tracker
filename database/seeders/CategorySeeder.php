@@ -8,47 +8,38 @@ use Illuminate\Database\Seeder;
 
 class CategorySeeder extends Seeder
 {
+    public function createCategory($datas, $type) {
+        foreach($datas as $data) {
+            Category::create([
+                'user_id'=> 1,
+                'name' => $data,
+                'type' => $type,
+                'created_at' => now()
+
+            ]);
+        }
+    }
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
-        Category::insert([
-            [
-                'user_id' => 1,
-                'name' => 'Food',
-                'type' => 'expenses',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-            [
-                'user_id' => 1,
-                'name' => 'Transportation',
-                'type' => 'expenses',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-            [
-                'user_id' => 1,
-                'name' => 'Sidelines Jobs',
-                'type' => 'income',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-            [
-                'user_id' => 1,
-                'name' => 'Salary',
-                'type' => 'income',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-            [
-                'user_id' => 1,
-                'name' => 'Utilities',
-                'type' => 'expenses',
-                'created_at' => now(),
-                'updated_at' => now()
-            ],
-        ]);
+        $incomeSources = [
+            'Salary',
+            'Freelance Project',
+            'Bonus',
+        ];
+        $expenseCategories = [
+            'Food',
+            'Transportation',
+            'Utilities',
+            'Shopping',
+            'Entertainment',
+            'Health'
+        ];
+
+        $this->createCategory($incomeSources, 'income');
+        $this->createCategory($expenseCategories, 'expenses');
+
     }
 }

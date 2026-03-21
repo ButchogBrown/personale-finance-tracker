@@ -56,9 +56,9 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="font-bold text-2xl p-10 border-b">
+          <SidebarGroupLabel className="font-bold text-2xl p-9 border-b">
             <div className="flex justify-center items-center ">
-                <DollarSign size={30} strokeWidth={3}  />
+                <DollarSign size={25} strokeWidth={3}  />
                 <h1>Finance Tracker</h1>
             </div>
           </SidebarGroupLabel>
@@ -73,8 +73,8 @@ export function AppSidebar() {
                         href={item.url}
                         active={route().current(item.active) === true}
                     >
-                        <div className="flex gap-2 text-lg ml-5">
-                            <item.icon />
+                        <div className="flex gap-2 text-md font-medium ml-5">
+                            <item.icon size={20} />
                             <span>{item.title}</span>
                         </div>
 

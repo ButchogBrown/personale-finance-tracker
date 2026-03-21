@@ -5,7 +5,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Layout from '@/Layouts/layout';
 import { Head, useForm, usePage, Link, router } from '@inertiajs/react';
 import { Inertia } from '@inertiajs/inertia';
-import { TrendingUp, TrendingDown, DollarSign, Search, ChevronDown, Plus, Pen, Trash2, X, CircleCheckBig, Calendar, IndianRupee } from 'lucide-react';
+import { TrendingUp, TrendingDown, DollarSign, Search, ChevronDown, Plus, Pen, Trash2, X, CircleCheckBig, Calendar, IndianRupee, Receipt } from 'lucide-react';
 import { Label } from "@/components/ui/label"
 import { PieChart, Pie, Tooltip, Legend, Cell } from "recharts";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -26,16 +26,16 @@ import 'react-toastify/dist/ReactToastify.css';
 import Pagination from '@/Components/Pagination';
 import axios from 'axios';
 import { TransactionTable } from '@/Components/TransactionTable';
+import NoTransaction from './NoTransaction';
 
     export default function Index({category: initialCategory, transaction: initialTransaction, filters: initialFilters }) {
     const [open, setOpen] = useState(false);
     const [transaction, setTransaction] = useState(initialTransaction);
-    console.log(transaction);
     const [category, setCategory] = useState(initialCategory);
     const { editTransaction, flash, errors } = usePage().props;
     const [filter, setFilter] = useState(() => initialFilters || {});
     const notify = (message) => toast(message);
-    const {data, setData, post, put, processing , delete: destroy, reset} = useForm({
+    const {data, setData, post, put, processing , delete: destroy, reset, clearErrors} = useForm({
         id: '',
         category_id: '',
         created_at: '',
@@ -54,12 +54,21 @@ import { TransactionTable } from '@/Components/TransactionTable';
         e.preventDefault();
         if (data.id) {
             reset();
-            put(route('transaction.update', data.id));
-        }else {
-            post(route('transaction.store'));
-        }
+            put(route('transaction.update', data.id), {
+                onSuccess: () =>{
+                    setOpen(false);
+                    reset();
+                }
 
-        setOpen(false);
+            });
+        }else {
+            post(route('transaction.store'), {
+                onSuccess: () =>{
+                    setOpen(false);
+                    reset();
+                }
+            });
+        }
     }
 
     const handleEdit = (item) => {
@@ -82,9 +91,10 @@ import { TransactionTable } from '@/Components/TransactionTable';
     }, [initialTransaction]);
 
     const handleChange = async (value) => {
-    setFilter( prev => ({
-            ...prev, category_id: value
-    }) );
+        setFilter( prev => ({
+                ...prev, category_id: value
+        }) );
+
 
     };
     const handleFilter = (target) => {
@@ -155,12 +165,11 @@ import { TransactionTable } from '@/Components/TransactionTable';
                                 <Search className='absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400' />
                             </div>
                             <div className='flex-[1] flex justify-center items-center gap-4'>
-                                <Select onValueChange={(value)=>handleFilterChange('category_id', value)} value={ String(filter.category_id) || '0'} >
+                                <Select onValueChange={(value)=>handleFilterChange('category_id', value)} value={filter.category_id ? String(filter.category_id) : undefined} >
                                     <SelectTrigger>
-                                        <SelectValue value="0">All Category</SelectValue>
+                                        <SelectValue placeholder="All Categories" />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value='0'>All Categories</SelectItem>
                                         {category.map((category) => (
                                         <SelectItem value={String(category.id)}>{category.name}</SelectItem>
                                         ))}
@@ -175,7 +184,7 @@ import { TransactionTable } from '@/Components/TransactionTable';
                                     <Calendar size={15} />
                                     Start Date
                                 </Label>
-                                <Input type="date" className="bg-gray-100 mt-1" onChange={(e) => handleFilterChange('start_date', e.target.value)} name="start_date" value={filter.start_date || null}/>
+                                <Input type="date" className="bg-gray-100 mt-1" onChange={(e) => handleFilterChange('start_date', e.target.value)} name="start_date" value={filter.start_date || ''}/>
                             </div>
                             <div className='flex-1'>
                                 <Label className="flex items-center gap-2">
@@ -193,12 +202,21 @@ import { TransactionTable } from '@/Components/TransactionTable';
 
                         </li>
                     </ul>
+                    {transaction && transaction?.data?.length > 0 ?
+                        <TransactionTable
+                            transaction={transaction}
+                            handleEdit={handleEdit}
+                            handleDelete={handleDelete}
+                        /> :
+                        <div className='flex flex-col justify-center items-center text-center space-y-3 h-80 '>
+                            <div className='bg-gray-200 p-7 rounded-full'>
+                                <Receipt size={50} color='gray' />
+                            </div>
+                                <h5 className=''>No Transaction Found</h5>
+                                <p className=' text-gray-500'>Add your first transaction to see it here.</p>
+                        </div>
+                    }
 
-                    <TransactionTable
-                        transaction={transaction}
-                        handleEdit={handleEdit}
-                        handleDelete={handleDelete}
-                    />
                 </div>
 
                 <div className='flex justify-center mt-2'>
@@ -245,15 +263,20 @@ import { TransactionTable } from '@/Components/TransactionTable';
                                     <li className='flex justify-between gap-2'>
                                         <div className='flex-1'>
                                             <Label>Date</Label>
-                                            <Input type="date" value={data.created_at} onChange={(e)=>
-                                            setData('created_at', e.target.value)} />
+                                            <Input type="date" value={data.created_at} name="created_at" onChange={(e)=> {
+                                                    setData('created_at', e.target.value);
+                                                    clearErrors('created_at');
+                                                }
+                                            } />
                                             {errors.created_at && (<p className="text-red-500 text-sm">{errors.created_at}
                                             </p>)}
                                         </div>
                                         <div className='flex-1'>
                                             <Label>Amount</Label>
-                                            <Input type="number" value={data.amount} onChange={(e)=> setData('amount',
-                                            e.target.value)} />
+                                            <Input type="number" value={data.amount} name="amount" onChange={(e)=> {
+                                                setData('amount', e.target.value);
+                                                clearErrors('amount')
+                                            }} />
                                             {errors.amount && (<p className="text-red-500 text-sm">{errors.amount}</p>)}
                                         </div>
                                     </li>
@@ -264,7 +287,7 @@ import { TransactionTable } from '@/Components/TransactionTable';
                                                 {errors.description && (<p className="text-red-500 text-sm">{errors.description}</p>)}
                                             </li>
                                             <li className='items-end'>
-                                                <Input type="submit" value="Add Trasaction" className="bg-gray-600 text-white hover:bg-gray-800" />
+                                                <Input   type="submit" value="Add Trasaction" className="bg-gray-600 text-white hover:bg-gray-800" />
                                             </li>
                                         </ul>
                                     </form>

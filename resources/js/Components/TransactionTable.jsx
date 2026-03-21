@@ -7,7 +7,6 @@ import { usePage } from '@inertiajs/react';
 export function TransactionTable({ handleEdit, handleDelete }) {
     // const [transaction, setTransaction] = useState(initialTransaction);]
     const { transaction } = usePage().props;
-    console.log(transaction);
     return (
         <Table className="mt-5">
             <TableHeader>
@@ -31,7 +30,7 @@ export function TransactionTable({ handleEdit, handleDelete }) {
                         </TableCell>
                         <TableCell>{item.category.name}</TableCell>
                         <TableCell>{item.description}</TableCell>
-                        <TableCell className={item.category.type == 'income' ? 'text-green-500' : 'text-red-500'}>${item.amount}</TableCell>
+                        <TableCell className={item.category.type == 'income' ? 'text-green-500' : 'text-red-500'}>${Number(item.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</TableCell>
                         <TableCell className="flex items-center gap-2">
                             <Pen
                                 size={20}

@@ -106,14 +106,14 @@ export default function Login({ status, canResetPassword }) {
                             <span class="mx-4 text-gray-500 text-sm">OR SIGN UP WITH</span>
                             <div class="flex-grow border-t border-gray-300"></div>
                         </div>
-                        <div className='flex justify-between items-center mt-8 gap-3'>
+                        <div className='flex justify-between items-center mt-8 gap-3 '>
 
-                            <a href={route('redirect.google')} className='flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
+                            <a href={route('redirect.google')} className='p-1 flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
                                 <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="google logo" className='w-5' />
                                 Google
                             </a>
 
-                            <a href={route('redirect.github')} className='flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
+                            <a href={route('redirect.github')} className='p-1 flex-1 flex justify-center items-center gap-3 border hover:bg-gray-100'>
                                 <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="github logo" className='w-5' />
                                 Github
                             </a>
