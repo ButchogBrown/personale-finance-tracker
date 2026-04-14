@@ -45,7 +45,7 @@ The system combines a Laravel backend with a React frontend, using Inertia.js to
 
 ##  Demo
 Watch the project in action:  
- [Insert your video link here]
+ https://youtu.be/-GkyM6IKBfk
 
 ---
 
