@@ -1,61 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Personal Finance Tracker
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A full-stack personal finance management application built with **React**, **Laravel**, **Inertia.js**, and **MySQL**.  
+It allows users to track income and expenses, filter transactions, and view spending trends through data visualization.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+##  Overview
+This application helps users manage their personal finances by recording transactions, organizing financial data, and providing visual insights into spending behavior.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The system combines a Laravel backend with a React frontend, using Inertia.js to connect server-side routing with client-side rendering.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+##  Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+-  Secure authentication using Google and GitHub OAuth (Laravel Socialite)
+-  Add, edit, and delete income and expense transactions
+-  Multi-criteria filtering (by date, category, and keyword)
+-  Monthly spending visualization using charts
+-  Seamless page rendering using Inertia.js
+-  Responsive and user-friendly interface
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+##  Tech Stack
 
-## Laravel Sponsors
+**Frontend:**
+- React
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+**Backend:**
+- Laravel
+- PHP
 
-### Premium Partners
+**Database:**
+- MySQL
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**Authentication:**
+- Laravel Socialite (Google & GitHub OAuth)
 
-## Contributing
+**Integration:**
+- Inertia.js (`Inertia::render()` for linking backend routes to React components)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+##  Demo
+Watch the project in action:  
+ [Insert your video link here]
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+##  Screenshots
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**Dashboard**
+![Dashboard](screenshot/dashboard.PNG)
 
-## License
+**Transactions Page**
+![Transactions](screenshot/transactions.PNG)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Analytics / Charts**
+![Charts](screenshot/charts.PNG)
+
+---
+
+##  How It Works
+
+- Users log in using Google or GitHub OAuth
+- Laravel handles authentication and backend logic
+- Transactions are stored and retrieved from a MySQL database
+- React displays the UI components
+- Inertia.js connects backend routes to frontend pages using `Inertia::render()`
+- Data is filtered and visualized through charts
+
+---
+
+##  Key Learnings
+
+- Integrating React with Laravel using Inertia.js
+- Implementing OAuth authentication using Laravel Socialite
+- Building CRUD-based financial transaction systems
+- Creating filtering systems for structured data
+- Displaying financial data using charts for better insights
+
+---
